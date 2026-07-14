@@ -1,0 +1,63 @@
+/* 外枠（背景画像のサイズに合わせて調整） */
+#container {
+  position: relative;
+  width: 1180px;
+  height: 660px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ★画像を重ね合わせるための必須設定 */
+img {
+  position: absolute;
+}
+
+/* 背景画像の設定 */
+#backimg0 {
+  left: 0;
+  top: 0;
+  width: 1180px;
+  z-index: 1; /* 一番奥 */
+}
+
+/* 謎のキャラクター（foo）の設定 */
+.foo {
+  width: 29px;  /* サイズを調整 */
+  z-index: 5;   /* 背景と蝶々の間 */
+  transition: left 1.7s ease-out, top 1.7s ease-out; 
+}
+/* キャラクターの初期配置（部屋の中） */
+#f0 { left: 500px; top: 250px; }
+#f1 { left: 600px; top: 330px; }
+#f2 { left: 750px; top: 380px; }
+#f3 { left: 800px; top: 300px; }
+#f4 { left: 980px; top: 360px; }
+
+/* 蝶々（chou）の設定 */
+.chou {
+  width: 80px;
+  z-index: 10;  /* キャラクターよりも手前 */
+  
+  /* ★マウスが来たときに、滑らかにスライドして逃げるための設定（0.3秒かけて動く） */
+  transition: left 1.7s ease-out, top 1.7s ease-out; 
+}
+/* 蝶々の初期配置（元の位置） */
+#bt0 { left: 150px; top: 370px; }
+#bt1 { left: 500px; top: 460px; }
+#bt2 { left: 900px; top: 520px; }
+
+/* メッセージボックスのスタイル */
+#message {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  background-color: rgba(255, 255, 255, 0.75); /* 白ベースの半透明 */
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-family: sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #C21E5E;                             /* 文字色マゼンタ */
+  z-index: 20;  /* 一番手前 */
+}
